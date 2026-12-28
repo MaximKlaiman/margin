@@ -1,0 +1,14 @@
+dist/
+site.tar.gz
+.env*
+.dev.vars
+node_modules/
+extension/vendor/
+.margin-helper.json
+outputs/
+
+preview.png
+verified-scene.jpg
+.openai/
+.DS_Store
+!.env.example

@@ -1,0 +1,17 @@
+{
+  "name": "margin-reader",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "build": "bash scripts/build.sh",
+    "validate": "node scripts/validate-artifact.mjs",
+    "dev": "node scripts/dev.mjs",
+    "test": "node --test tests/*.test.mjs",
+    "build:extension": "node scripts/make-sample-pdf.mjs && node scripts/build-extension.mjs",
+    "helper": "node scripts/bridge.mjs",
+    "pretest": "npm run build"
+  },
+  "dependencies": {
+    "pdfjs-dist": "6.5.438"
+  }
+}

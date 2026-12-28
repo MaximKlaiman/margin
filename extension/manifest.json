@@ -1,0 +1,35 @@
+{
+  "manifest_version": 3,
+  "name": "Margin \u2014 Reading Companion",
+  "version": "0.2.1",
+  "description": "Highlight a passage on a webpage or PDF, then illustrate it beside your reading.",
+  "minimum_chrome_version": "120",
+  "key": "MIIBIjANBgkqhkiG9w0BAQEFAAOCAQ8AMIIBCgKCAQEAqkIUH5CJecosjih2sfyPkPsb7bre5CDT6vO1Xz/C1Qch2Z5w/LvkxIHLoZbS2t42rFYqE5o4FSzBO+dH57mdabBMM5DWhdtiYa1BWSj+mWDpMm4zJv+as0XJiZ+7Gii9gEaPnLsTcooej1h0I5nx6s9it2AenaJTZ/ki2lSWI7aOC4bAguKeSyj8j9ohUxG0xCnz6j0ME9+QTsW1h12Kh9oaXn7VJOfNg+0a65Io49yng7zqWYKtmyTMPRg+KAGschqCBI9j+igELODumGEccTgdL7yciiqpdbHyLTc6+pCFP46YHSpS9VJdz5PyaPCkRXrFs99LOn52l8X8OE2TRQIDAQAB",
+  "permissions": [
+    "sidePanel",
+    "activeTab",
+    "scripting",
+    "contextMenus",
+    "storage"
+  ],
+  "host_permissions": [
+    "http://127.0.0.1/*"
+  ],
+  "optional_host_permissions": [
+    "https://*/*",
+    "http://*/*"
+  ],
+  "background": {
+    "service_worker": "background.js",
+    "type": "module"
+  },
+  "action": {
+    "default_title": "Open Margin beside this page"
+  },
+  "side_panel": {
+    "default_path": "sidepanel.html"
+  },
+  "content_security_policy": {
+    "extension_pages": "script-src 'self' 'wasm-unsafe-eval'; object-src 'self'; worker-src 'self'; connect-src 'self' http://127.0.0.1:4173 https: http:; img-src 'self' data: blob:; frame-src 'self';"
+  }
+}

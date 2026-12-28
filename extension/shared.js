@@ -1,0 +1,10 @@
+export const BRIDGE='http://127.0.0.1:4173';
+export const isExtension=Boolean(globalThis.chrome?.runtime?.id);
+export const normalizeSelection=text=>String(text||'').replace(/\u0000/g,'').trim();
+export function validSelection(value){return value&&typeof value.text==='string'&&value.text.length<=200000&&typeof value.title==='string'&&value.title.length<=300&&typeof value.url==='string'&&value.url.length<=4000;}
+export async function getState(){if(isExtension)return chrome.storage.local.get(['selection','preferences']);try{return JSON.parse(localStorage.getItem('margin-extension')||'{}')}catch{return {}}}
+export async function updateState(values){if(isExtension){await chrome.storage.local.set(values);return;}const state=await getState();localStorage.setItem('margin-extension',JSON.stringify({...state,...values}));}
+export function watchState(fn){if(isExtension){const handler=(changes,area)=>{if(area==='local')fn(changes);};chrome.storage.onChanged.addListener(handler);return()=>chrome.storage.onChanged.removeListener(handler);}const handler=e=>{if(e.key==='margin-extension'){try{const data=JSON.parse(e.newValue||'{}');fn(Object.fromEntries(Object.entries(data).map(([k,v])=>[k,{newValue:v}])));}catch{}}};window.addEventListener('storage',handler);return()=>window.removeEventListener('storage',handler);}
+export async function saveSelection(text,source={}){const selection={text:normalizeSelection(text),title:String(source.title||'Selected passage').slice(0,300),url:String(source.url||'').slice(0,4000),page:Number.isInteger(source.page)?source.page:null,at:Date.now()};if(!selection.text)return;await updateState({selection});}
+
+export function passageProblem(text){const length=normalizeSelection(text).length;if(length===0)return 'No highlighted text reached Margin. For a PDF, use Open PDF reader and highlight inside that reader. You can also paste your passage into this box.';if(length<20)return 'Margin received only '+length+' characters. Select at least 20 characters, or paste your passage here.';if(length>8000)return 'This passage has '+length.toLocaleString()+' characters. Shorten it to 8,000 characters or fewer.';return ''; }
